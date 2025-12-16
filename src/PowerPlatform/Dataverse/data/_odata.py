@@ -207,8 +207,6 @@ class _ODataClient(_ODataFileUpload):
         .. note::
            Relies on ``OData-EntityId`` (canonical) or ``Location`` response header. No response body parsing is performed. Raises ``RuntimeError`` if neither header contains a GUID.
         """
-        # Lowercase all keys to match Dataverse LogicalName expectations
-        record = self._lowercase_keys(record)
         record = self._convert_labels_to_ints(table_schema_name, record)
         url = f"{self.api}/{entity_set}"
         r = self._request("post", url, json=record)
@@ -251,8 +249,6 @@ class _ODataClient(_ODataFileUpload):
         logical_name = table_schema_name.lower()
         enriched: List[Dict[str, Any]] = []
         for r in records:
-            # Lowercase all keys to match Dataverse LogicalName expectations
-            r = self._lowercase_keys(r)
             r = self._convert_labels_to_ints(table_schema_name, r)
             if "@odata.type" in r or not need_logical:
                 enriched.append(r)
@@ -444,8 +440,6 @@ class _ODataClient(_ODataFileUpload):
         :return: ``None``
         :rtype: ``None``
         """
-        # Lowercase all keys to match Dataverse LogicalName expectations
-        data = self._lowercase_keys(data)
         data = self._convert_labels_to_ints(table_schema_name, data)
         entity_set = self._entity_set_from_schema_name(table_schema_name)
         url = f"{self.api}/{entity_set}{self._format_key(key)}"
@@ -478,8 +472,6 @@ class _ODataClient(_ODataFileUpload):
         logical_name = table_schema_name.lower()
         enriched: List[Dict[str, Any]] = []
         for r in records:
-            # Lowercase all keys to match Dataverse LogicalName expectations
-            r = self._lowercase_keys(r)
             r = self._convert_labels_to_ints(table_schema_name, r)
             if "@odata.type" in r or not need_logical:
                 enriched.append(r)
